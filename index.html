@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="descrption" content="model Email">
+    <title>Email JS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <h1>Bus Ticket Booking</h1>
+    <form id="bookingForm">
+        <h2>Journey details</h2>
+
+        <label>From City</label>
+        <input type="text" id="formcity" placeholder="Enter Your city" required>
+        <span class="error" id="form-error"></span>
+
+        <label>To City</label>
+        <input type="text" id="tocity" placeholder="Enter Your destination" required>
+        <span class="error" id="to-error"></span>
+
+        <label>Travel Date</label>
+        <input type="date" id="date" required>
+        <span class="error" id="date-error"></span>
+
+        <h2>Passenger Details</h2>
+        <label>Name</label>
+        <input type="text" id="name" placeholder="Enter Passenger  Name" required>
+        <span class="error" id="name-error"></span>
+
+
+        <label for="">Age</label>
+        <input type="text" id="age" required>
+        <span class="error" id="age-error"></span>
+
+        <label for="">Gender</label>
+        <select id="gender">
+            <option>Male</option>
+            <option>FeMale</option>
+            <option>other</option>
+        </select>
+
+        <label for="">Mobile Number</label>
+        <input type="tel" id="phone" required>
+        <span class="error" id="Mobile-error"></span>
+
+        <label for="">Email Id</label>
+        <input type="email" id="email" placeholder="enter your register email id" required>
+        <span class="error" id="email-error"></span>
+        
+<h2>Seat selection</h2>
+<div class="bus">
+
+<div class="row">
+<div class="seat">A1</div>
+<div class="seat">A2</div>
+
+<div class="gap"></div>
+
+<div class="seat">A3</div>
+<div class="seat">A4</div>
+</div>
+
+<div class="row">
+<div class="seat">B1</div>
+<div class="seat">B2</div>
+
+<div class="gap"></div>
+
+<div class="seat">B3</div>
+<div class="seat">B4</div>
+</div>
+
+<div class="row">
+<div class="seat">C1</div>
+<div class="seat">C2</div>
+
+<div class="gap"></div>
+
+<div class="seat">C3</div>
+<div class="seat">C4</div>
+</div>
+
+</div>
+
+<p>Selected Seat: <span id="selectedSeat">None</span></p>
+<input type="hidden" id="seatInput">
+
+        <label for="">Boarding Point</label>
+        <input type="text" id="boarding" placeholder="Boarding location" required>
+        <span class="error" id="boarding-error"></span>
+
+        <label for="">Boarding Time</label>
+        <input type="time">
+
+        <h2>Payment Details</h2>
+        <label for="">Ticket Price</label>
+        <input type="text" value="750" readonly>
+
+        <br><br>
+        <button class="submit-btn" type="submit">Confirm Booking</button>
+        <button class="reset-btn" type="reset">Cancel</button>
+    </form>
+</div>
+ <script src="script.js"></script>
+</body>
+</html>

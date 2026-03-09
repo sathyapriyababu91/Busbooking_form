@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Success</title>
+</head>
+<style>
+    body{
+        background-color: aquamarine;
+        font-weight: 600;
+        
+
+    }
+</style>
+<body>
+    <h1>Success your Bus Ticket</h1>
+    <div class="ticket">
+        <p><b>From:</b> <span id="from"></span></p>
+        <p><b>To:</b> <span id="to"></span></p>
+        <p><b>Passenger:</b> <span id="name"></span></p>
+        <p><b>Seat:</b> <span id="seat"></span></p>
+        <p><b>Price:</b> ₹<span id="price"></span></p>
+
+    </div>
+    <script>
+
+      document.getElementById("from").innerText = localStorage.getItem("fromCity");
+      document.getElementById("to").innerText = localStorage.getItem("toCity");
+      document.getElementById("name").innerText = localStorage.getItem("passengerName");
+      document.getElementById("seat").innerText = localStorage.getItem("seat");
+      document.getElementById("price").innerText = localStorage.getItem("price");
+
+</script>
+</body>
+</html>
