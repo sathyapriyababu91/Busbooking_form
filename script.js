@@ -1,6 +1,28 @@
+const seats = document.querySelectorAll(".seat");
+const seatDisplay = document.getElementById("selectedSeat");
+
+seats.forEach(function(seat){
+
+    seat.addEventListener("click", function(){
+
+        seats.forEach(function(s){
+            s.classList.remove("selected");
+        });
+
+        seat.classList.add("selected");
+
+        seatDisplay.innerText = seat.innerText;
+
+        document.getElementById("seat-error").innerText = "";
+
+    });
+
+});
+
 const form = document.getElementById("bookingForm")
 
-form.addEventListener("submit", (e) => {
+form.addEventListener("submit", function(e){
+
     e.preventDefault();
 
     const formcity = document.getElementById("formcity").value;
@@ -10,22 +32,29 @@ form.addEventListener("submit", (e) => {
     const age = document.getElementById("age").value;
     const phone = document.getElementById("phone").value;
     const email = document.getElementById("email").value;
-    const seat = document.getElementById("seat").value;
+    const seat = document.getElementById("selectedSeat").innerText;
     const boarding = document.getElementById("boarding").value;
 
-    const citypattern = /^[A-za-z]{3,}$/;
-    const namepattern = /^[A-Za-z]{3,}$/;
+    const citypattern = /^[A-Za-z]{3,}$/;
+    const namepattern = /^[A-Za-z ]{3,}$/;
     const datepattern = /^\d{4}-\d{2}-\d{2}$/;
     const agepattern = /^[0-9]{1-2}$/;
     const phonepattern = /^[0-9]{10}$/;
-    const emailpattern = /^[a-zA-Z0-9._$&]+@[a-zA-Z]+\.[a-zA-Z{2,}]$/;
-    const seatpattern = /^[A-Z][0-9]$/;    
+    const emailpattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z]+\.[a-zA-Z]{2,}$/;
+    
 
     if(!citypattern.test(formcity)){
         document.getElementById("form-error").innerText = "Invalied City Name";
     return;
 }else{
     document.getElementById("form-error").innerText = "";
+}
+
+if(!citypattern.test(tocity)){
+    document.getElementById("to-error").innerText = "Invalid destination city";
+    return;
+}else{
+    document.getElementById("to-error").innerText = "";
 }
 
 if(!datepattern.test (date)){
@@ -42,7 +71,7 @@ if(!namepattern.test(name)){
     document.getElementById("name-error").innerText = "";
 }
 
-if(!agepattern.test(age)){
+if(age < 1 || age > 100){
     document.getElementById("age-error").innerText = "Invailed Age type";
     return;
 }else{
@@ -60,7 +89,7 @@ if(!emailpattern.test(email)){
 }else{
     document.getElementById("email-error").innerText = "";
 }
-if(seat === ""){
+if(seat === "None"){
     document.getElementById("seat-error").innerText = "Please select a seat";
     return;
 }else{
@@ -74,27 +103,8 @@ localStorage.setItem("seat", seat);
 localStorage.setItem("price", "750");
 
 alert("Booking Successful");
-form.reset();
+
 
 window.location.href = "success.html";
 })
 
-const seats = document.querySelectorAll(".seat:not(.booked)");
-const seatDisplay = document.getElementById("selectedSeat");
-const seatInput = document.getElementById("seatInput");
-
-seats.forEach(function(seat){
-    seat.addEventListener("click", function(){
-
-        seats.forEach(function(s){
-            s.classList.remove("selected");
-        });
-
-        seat.classList.add("selected");
-
-        seatDisplay.innerText = seat.innerText;
-
-        seatInput.value = seat.innerText;
-
-    });
-});

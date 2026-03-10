@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="descrption" content="model Email">
+    <meta name="description" content="Bus Ticket Booking">
     <title>Email JS</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -38,7 +38,7 @@
         <label for="">Gender</label>
         <select id="gender">
             <option>Male</option>
-            <option>FeMale</option>
+            <option>Female</option>
             <option>other</option>
         </select>
 
@@ -51,7 +51,7 @@
         <span class="error" id="email-error"></span>
         
 <h2>Seat selection</h2>
-<div class="bus">
+<div class="bus" >
 
 <div class="row">
 <div class="seat">A1</div>
@@ -86,14 +86,14 @@
 </div>
 
 <p>Selected Seat: <span id="selectedSeat">None</span></p>
-<input type="hidden" id="seatInput">
+<span class="error" id="seat-error"></span>
 
         <label for="">Boarding Point</label>
         <input type="text" id="boarding" placeholder="Boarding location" required>
         <span class="error" id="boarding-error"></span>
 
         <label for="">Boarding Time</label>
-        <input type="time">
+        <input type="time" id="boardingTime">
 
         <h2>Payment Details</h2>
         <label for="">Ticket Price</label>

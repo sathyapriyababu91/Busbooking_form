@@ -7,20 +7,68 @@
 </head>
 <style>
     body{
-        background-color: aquamarine;
+        background-color: #f4f4f4;
         font-weight: 600;
-        
-
+        font-family: Arial, Helvetica, sans-serif;
+    
     }
+    h1{
+        color: #0a6b85;
+        margin-top: 40px;
+    }
+    .ticket{
+        width: 350px;
+        margin: 40px auto;
+        padding: 20px;
+        background: white;
+        border-radius: 10px;
+        border: 2px dashed #0a6b85;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+    .ticket p{
+        font-size: 18px;
+        margin: 10px 0;
+    }
+    .ticket span{
+        color: #333;
+        font-weight: bold;
+    }
+    button{
+        padding:10px 20px;
+        background:#0a6b85;
+        color:white;
+        border:none;
+        border-radius:5px;
+        cursor:pointer;
+}
+
+@media print{
+    body *{
+        visibility:hidden;
+    }
+
+    .ticket, .ticket *{
+        visibility:visible;
+    }
+
+    .ticket{
+        position:absolute;
+        left:0;
+        top:0;
+    }
+}
 </style>
 <body>
     <h1>Success your Bus Ticket</h1>
     <div class="ticket">
+        <h3 style="text-align: center;">Bus Ticket</h3>
         <p><b>From:</b> <span id="from"></span></p>
         <p><b>To:</b> <span id="to"></span></p>
         <p><b>Passenger:</b> <span id="name"></span></p>
         <p><b>Seat:</b> <span id="seat"></span></p>
         <p><b>Price:</b> ₹<span id="price"></span></p>
+
+        <button onclick="downloadTicket()">DownloadTicket</button>
 
     </div>
     <script>
@@ -31,6 +79,11 @@
       document.getElementById("seat").innerText = localStorage.getItem("seat");
       document.getElementById("price").innerText = localStorage.getItem("price");
 
+      function downloadTicket(){
+        window.print();
+      }
+
 </script>
+<script src="script.js"></script>
 </body>
 </html>
